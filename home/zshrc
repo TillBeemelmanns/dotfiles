@@ -10,9 +10,6 @@ function y() {
 	rm -f -- "$tmp"
 }
 
-# Do not share history across zsh instances
-setopt nosharehistory
-
 # Environment Variables
 export TERM=xterm-256color
 export GPG_TTY=$(tty)
@@ -26,6 +23,12 @@ ZSH_CUSTOM="$HOME/.zsh-custom"
 ZSH_THEME="robbyrussell-host-path"
 plugins=(git)
 source $ZSH/oh-my-zsh.sh
+
+# Do not share history across zsh instances.
+# Must come after oh-my-zsh.sh, which enables share_history.
+unsetopt share_history
+# Still save each command right away, without importing other shells' commands
+setopt inc_append_history
 
 
 if [ -z "$LANG" ]; then
