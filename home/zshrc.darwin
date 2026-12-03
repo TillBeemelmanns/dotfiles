@@ -5,7 +5,7 @@ update() {
     brew install --cask claude-code@latest
     # brew upgrade aborts the whole list if one package is missing, so go one by one
     local pkg
-    for pkg in codex stats ghostty whatcable; do
+    for pkg in codex stats ghostty whatcable curl; do
         if brew list "$pkg" &>/dev/null; then
             brew upgrade "$pkg"
         else
@@ -15,3 +15,6 @@ update() {
     # last: omz update execs a new shell when it pulls changes, ending this function
     omz update
 }
+
+# Homebrew curl (OpenSSL-based, supports hybrid PQ TLS); system curl does not
+export PATH="/opt/homebrew/opt/curl/bin:$PATH"
