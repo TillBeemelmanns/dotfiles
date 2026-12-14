@@ -11,6 +11,8 @@
 
 ### Install manually
 - zsh
+- [Claude Code](https://claude.com/product/claude-code) (auto-updates): `curl -fsSL https://claude.ai/install.sh | bash`
+- [Codex CLI](https://github.com/openai/codex): `curl -fsSL https://chatgpt.com/codex/install.sh | sh`
 
 ### Install on host
 - ghostty

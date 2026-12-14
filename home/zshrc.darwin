@@ -2,10 +2,9 @@
 
 update() {
     brew update
-    brew install --cask claude-code@latest
     # brew upgrade aborts the whole list if one package is missing, so go one by one
     local pkg
-    for pkg in codex stats ghostty whatcable curl; do
+    for pkg in stats ghostty whatcable curl; do
         if brew list "$pkg" &>/dev/null; then
             brew upgrade "$pkg"
         else
