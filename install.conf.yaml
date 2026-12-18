@@ -46,6 +46,8 @@
     ~/.config/ghostty/themes:
         path: config/ghostty/themes
 
+    ~/.claude/keybindings.json:
+        path: config/claude/keybindings.json
     ~/.claude/settings.json:
         path: config/claude/settings.json
     ~/.claude/statusline-command.sh:
