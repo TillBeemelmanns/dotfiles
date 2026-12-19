@@ -372,6 +372,11 @@ set -g status-interval 60
 # macOS's system terminfo for xterm-256color lacks XM (SGR mouse); force it
 set -as terminal-features ',xterm*:mouse'
 
+# mouse selection -> system clipboard via OSC 52, works locally and over ssh
+# 'on' (not 'external') so a local tmux also accepts it from a nested remote tmux
+set -s set-clipboard on
+set -as terminal-features ',*:clipboard'
+
 # force Vi mode
 #   really you should export VISUAL or EDITOR environment variable, see manual
 #set -g status-keys vi
